@@ -1,0 +1,12 @@
+{
+  "name": "agent-monitor",
+  "label": "Agent Monitor",
+  "description": "Real-time Hermes Agent monitoring — sessions, skills, cron, system health, and analytics in one dashboard",
+  "icon": "Activity",
+  "version": "2.0.0",
+  "tab": {
+    "path": "/agent-monitor",
+    "position": "end"
+  },
+  "entry": "dist/index.js"
+}

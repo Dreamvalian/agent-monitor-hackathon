@@ -1,0 +1,166 @@
+# Cyberdeck — Hermes Dashboard Theme
+#
+# A neon cyberpunk theme with hot pink + electric cyan on deep void black.
+# Pairs with the agent-monitor plugin for the full cockpit experience, or
+# stands alone as a visually striking dark theme.
+#
+# Install:
+#   cp cyberdeck.yaml ~/.hermes/dashboard-themes/
+#   Then select "Cyberdeck" from the theme switcher in the dashboard.
+#
+# Demonstrates: palette (3-layer), typography (Orbitron + Share Tech Mono),
+# layoutVariant (cockpit), componentStyles (notched cards, glowing borders),
+# colorOverrides (neon pink/cyan), customCSS (scanlines + glow effects).
+
+name: cyberdeck
+label: "Cyberdeck"
+description: "Neon cyberpunk — hot pink + electric cyan on void black"
+
+# ------- palette (3-layer) -------
+palette:
+  background: "#0a0a0f"
+  midground: "#f0f0ff"
+  foreground:
+    hex: "#ff00ff"
+    alpha: 0.15
+  warmGlow: "rgba(255, 0, 255, 0.15)"
+  noiseOpacity: 0.4
+
+# ------- typography -------
+typography:
+  fontSans: '"Orbitron", "Eurostile", "Bank Gothic", "Impact", sans-serif'
+  fontMono: '"Share Tech Mono", "JetBrains Mono", ui-monospace, monospace'
+  fontDisplay: '"Orbitron", "Eurostile", "Impact", sans-serif'
+  fontUrl: "https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap"
+  baseSize: "14px"
+  lineHeight: "1.5"
+  letterSpacing: "0.05em"
+
+# ------- layout -------
+layout:
+  radius: "0"
+  density: "compact"
+
+# ------- layout variant -------
+# 'cockpit' reserves a 260px left rail for slot plugins.
+# Without a paired slot plugin the rail shows a minimal placeholder.
+layoutVariant: cockpit
+
+# ------- assets -------
+assets:
+  bg: "linear-gradient(135deg, #0a0a0f 0%, #12061a 50%, #0a0a0f 100%)"
+  hero: ""
+  crest: ""
+
+# ------- component chrome -------
+componentStyles:
+  card:
+    # Cyberdeck notched corners — aggressive angular cuts.
+    clipPath: "polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)"
+    background: "linear-gradient(180deg, rgba(20, 0, 35, 0.92) 0%, rgba(8, 4, 16, 0.96) 100%)"
+    boxShadow: "inset 0 0 0 1px rgba(0, 255, 255, 0.25), 0 0 24px -6px rgba(255, 0, 255, 0.35)"
+  header:
+    background: "linear-gradient(180deg, rgba(16, 0, 28, 0.95) 0%, rgba(8, 4, 16, 0.9) 100%)"
+  sidebar:
+    background: "linear-gradient(180deg, rgba(12, 0, 22, 0.92) 0%, rgba(6, 2, 14, 0.95) 100%)"
+  tab:
+    clipPath: "polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%)"
+    background: "rgba(255, 0, 255, 0.08)"
+  backdrop:
+    backgroundSize: "cover"
+    backgroundPosition: "center"
+    fillerOpacity: "0"
+    fillerBlendMode: "normal"
+
+# ------- color overrides -------
+colorOverrides:
+  primary: "#ff00ff"
+  primaryForeground: "#ffffff"
+  accent: "#00ffff"
+  accentForeground: "#000000"
+  ring: "#00ffff"
+  success: "#00ff88"
+  warning: "#ffcc00"
+  destructive: "#ff0044"
+  border: "rgba(0, 255, 255, 0.25)"
+  muted: "rgba(0, 255, 255, 0.1)"
+  mutedForeground: "rgba(0, 255, 255, 0.6)"
+
+# ------- customCSS -------
+customCSS: |
+  /* Ambient cyan glow on the body */
+  :root::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse at 30% 20%,
+      rgba(255, 0, 255, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 80%,
+      rgba(0, 255, 255, 0.04) 0%,
+      transparent 50%
+    );
+  }
+
+  /* Scanline overlay — subtle CRT effect */
+  :root[data-layout-variant="cockpit"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.15) 3px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+    mix-blend-mode: multiply;
+  }
+
+  /* Neon glow on cards */
+  [data-layout-variant="cockpit"] .border-border {
+    position: relative;
+  }
+
+  /* Cyan accent line on active elements */
+  *:focus-visible {
+    outline: 1px solid rgba(0, 255, 255, 0.6);
+    outline-offset: 2px;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+  }
+
+  /* Animated glow pulse on primary badges */
+  @keyframes cyberpunk-pulse {
+    0%, 100% { box-shadow: 0 0 4px rgba(255, 0, 255, 0.4); }
+    50% { box-shadow: 0 0 12px rgba(255, 0, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.3); }
+  }
+
+  .bg-primary\/20 {
+    animation: cyberpunk-pulse 3s ease-in-out infinite;
+  }
+
+  /* Override scrollbar — cyan track */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.5);
+  }
